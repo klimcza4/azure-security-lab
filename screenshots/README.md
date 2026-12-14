@@ -1,1 +1,1 @@
-Screenshots queries, one file per topic
+Images referenced by the lab write ups
