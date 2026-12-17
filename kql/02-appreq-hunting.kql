@@ -1,0 +1,431 @@
+Q0
+// Q0: Which tables have data here?
+union *
+| where TimeGenerated > ago(1d)
+| summarize Rows = count(), Newest = max(TimeGenerated) by Type
+| sort by Rows desc
+| take 15
+
+Results
+AppMetrics
+664322
+12/17/2026, 2:13:59.801 AM
+AppDependencies
+165174
+12/17/2026, 2:14:06.346 AM
+AppPerformanceCounters
+84118
+12/17/2026, 2:13:32.870 AM
+AppTraces
+76414
+12/17/2026, 2:14:00.978 AM
+AppRequests
+57648
+12/17/2026, 2:14:00.725 AM
+AppExceptions
+27209
+12/17/2026, 2:14:01.017 AM
+AppAvailabilityResults
+12368
+12/17/2026, 2:13:42.518 AM
+AppEvents
+3967
+12/17/2026, 2:13:24.190 AM
+Usage
+195
+12/17/2026, 1:00:00.000 AM
+AzureNetworkAnalytics_CL
+34
+12/17/2026, 1:08:21.055 AM
+
+
+Q1
+// Q1: What's in the table? Look at 10 rows
+AppRequests
+| take 10
+
+
+true
+200
+109.8569
+<250ms
+{"_MS.ProcessedByMetricExtractors":"(Name:'Requests', Ver:'1.1')"}
+GET Home/Index
+12/16/2026, 10:01:05.142 AM
+efda9bb91746c843
+GET Reports/Index
+https://ch1-retailappy37ha6.azurewebsites.net/Reports
+true
+200
+4.719
+<250ms
+{"_MS.ProcessedByMetricExtractors":"(Name:'Requests', Ver:'1.1')"}
+GET Reports/Index
+12/16/2026, 10:00:17.010 AM
+205763b169e05046
+GET Reports/Index
+https://ch1-retailappy37ha6.azurewebsites.net/Reports
+true
+200
+9.7754
+<250ms
+{"_MS.ProcessedByMetricExtractors":"(Name:'Requests', Ver:'1.1')"}
+GET Reports/Index
+12/16/2026, 9:58:21.228 AM
+ccf726453fca3e4c
+cid-v1:79e85af6-d669-4e7e-9cb9-897bda5d56a7
+GET Customers/Details
+http://ch1-retailvm01y37ha6.eastus.cloudapp.azure.com/Customers/Details/12
+false
+500
+867.0698
+500ms-1sec
+{"_MS.ProcessedByMetricExtractors":"(Name:'Requests', Ver:'1.1')"}
+GET Customers/Details
+12/16/2026, 9:57:10.396 AM
+8f2fd4cc591add4a
+cid-v1:79e85af6-d669-4e7e-9cb9-897bda5d56a7
+GET Customers/Details
+http://ch1-retailvm01y37ha6.eastus.cloudapp.azure.com/Customers/Details/12
+false
+500
+488.5615
+250ms-500ms
+{"_MS.ProcessedByMetricExtractors":"(Name:'Requests', Ver:'1.1')"}
+GET Customers/Details
+12/16/2026, 9:57:10.015 AM
+b1df8670eb88d64f
+cid-v1:79e85af6-d669-4e7e-9cb9-897bda5d56a7
+GET Customers/Details
+http://ch1-retailvm01y37ha6.eastus.cloudapp.azure.com/Customers/Details/12
+false
+500
+389.8425
+250ms-500ms
+{"_MS.ProcessedByMetricExtractors":"(Name:'Requests', Ver:'1.1')"}
+GET Customers/Details
+12/16/2026, 9:57:04.153 AM
+bbb29af6c6c8dc48
+cid-v1:79e85af6-d669-4e7e-9cb9-897bda5d56a7
+GET Customers/Details
+http://ch1-retailvm01y37ha6.eastus.cloudapp.azure.com/Customers/Details/12
+false
+500
+5805.4537
+3sec-7sec
+{"_MS.ProcessedByMetricExtractors":"(Name:'Requests', Ver:'1.1')"}
+GET Customers/Details
+12/16/2026, 9:57:03.701 AM
+0932ab7b584b6345
+cid-v1:79e85af6-d669-4e7e-9cb9-897bda5d56a7
+GET Home/Index
+http://ch1-retailvm01y37ha6.eastus.cloudapp.azure.com/
+true
+200
+6260.3552
+3sec-7sec
+{"_MS.ProcessedByMetricExtractors":"(Name:'Requests', Ver:'1.1')"}
+GET Home/Index
+12/16/2026, 9:56:56.755 AM
+e1fc8c9c92e8f94f
+cid-v1:79e85af6-d669-4e7e-9cb9-897bda5d56a7
+GET Home/Index
+http://ch1-retailvm01y37ha6.eastus.cloudapp.azure.com/
+true
+200
+3818.8366
+3sec-7sec
+{"_MS.ProcessedByMetricExtractors":"(Name:'Requests', Ver:'1.1')"}
+GET Home/Index
+12/16/2026, 9:56:56.094 AM
+eb43e400c11fc04c
+cid-v1:79e85af6-d669-4e7e-9cb9-897bda5d56a7
+GET Home/Index
+http://ch1-retailvm01y37ha6.eastus.cloudapp.azure.com/
+true
+
+In this section you can click on the > next to the dates and open a whole new world of info
+
+
+Q2
+// Q2: Only the columns an analyst cares about
+AppRequests
+| project TimeGenerated, Name, ResultCode, Success, ClientIP, ClientCountryOrRegion
+| take 20
+
+
+12/16/2026, 9:57:04.153 AM
+GET Customers/Details
+500
+false
+0.0.0.0
+United States
+12/16/2026, 9:57:03.701 AM
+GET Home/Index
+200
+true
+0.0.0.0
+United States
+12/16/2026, 9:57:10.015 AM
+GET Customers/Details
+500
+false
+0.0.0.0
+United States
+12/16/2026, 10:00:17.010 AM
+GET Reports/Index
+200
+true
+0.0.0.0
+United States
+12/16/2026, 10:01:31.982 AM
+GET Home/Index
+200
+true
+0.0.0.0
+United States
+12/16/2026, 10:00:38.020 AM
+GET Customers/Details
+500
+false
+0.0.0.0
+United States
+12/16/2026, 10:02:00.005 AM
+Function2
+0
+false
+0.0.0.0
+12/16/2026, 10:02:15.012 AM
+Function2
+0
+false
+0.0.0.0
+12/16/2026, 10:00:30.192 AM
+GET Home/Index
+200
+true
+0.0.0.0
+United States
+12/16/2026, 10:00:40.765 AM
+GET Customers/Details
+500
+false
+0.0.0.0
+United States
+12/16/2026, 10:00:21.164 AM
+GET Home/Index
+200
+true
+0.0.0.0
+United States
+12/16/2026, 9:57:12.267 AM
+GET /Scripts/knockout-1.2.0.js
+200
+true
+0.0.0.0
+United States
+12/16/2026, 9:57:12.268 AM
+GET /Scripts/jquery-ui-1.8.11.js
+200
+true
+0.0.0.0
+United States
+12/16/2026, 10:00:37.657 AM
+GET Customers/Details
+500
+false
+0.0.0.0
+United States
+12/16/2026, 10:03:02.941 AM
+SmartRequest
+200
+true
+0.0.0.0
+United States
+0s 977ms
+Display time (UTC+00:00)
+
+
+Q3
+// Q3: Failed requests only, last hour
+AppRequests
+| where TimeGenerated > ago(1h)
+| where Success == false
+| project TimeGenerated, Name, ResultCode, ClientIP
+
+
+12/17/2026, 1:54:39.429 AM
+GET Customers/Details
+500
+0.0.0.0
+12/17/2026, 1:54:37.112 AM
+GET Customers/Details
+500
+0.0.0.0
+12/17/2026, 1:54:35.939 AM
+GET Customers/Details
+500
+0.0.0.0
+12/17/2026, 1:55:16.138 AM
+GET Customers/Details
+500
+0.0.0.0
+12/17/2026, 1:55:00.001 AM
+Function2
+0
+0.0.0.0
+12/17/2026, 1:55:15.003 AM
+Function2
+0
+0.0.0.0
+12/17/2026, 1:55:51.447 AM
+GET Customers/Details
+500
+0.0.0.0
+12/17/2026, 1:55:30.008 AM
+Function2
+0
+0.0.0.0
+12/17/2026, 1:55:45.006 AM
+Function2
+0
+0.0.0.0
+12/17/2026, 1:55:50.289 AM
+GET Customers/Details
+500
+0.0.0.0
+12/17/2026, 1:55:50.495 AM
+GET Customers/Details
+500
+0.0.0.0
+12/17/2026, 1:55:51.256 AM
+GET Customers/Details
+500
+0.0.0.0
+12/17/2026, 1:55:52.344 AM
+GET Customers/Details
+500
+0.0.0.0
+12/17/2026, 1:55:49.526 AM
+GET Customers/Details
+500
+0.0.0.0
+12/17/2026, 1:55:51.440 AM
+GET Customers/Details
+500
+0.0.0.0
+
+***Now changing Success == false to ResultCode == "404" and posting the results
+// Q3: Failed requests only, last hour
+AppRequests
+| where TimeGenerated > ago(1h)
+| where ResultCode == "404"
+| project TimeGenerated, Name, ResultCode, ClientIP
+
+
+12/17/2026, 2:01:42.368 AM
+GET Employees/Create
+404
+0.0.0.0
+12/17/2026, 2:04:36.603 AM
+GET Employees/Create
+404
+0.0.0.0
+12/17/2026, 2:05:35.426 AM
+GET /
+404
+0.0.0.0
+12/17/2026, 2:06:42.377 AM
+GET Employees/Create
+404
+0.0.0.0
+12/17/2026, 2:09:23.628 AM
+GET Employees/Create
+404
+0.0.0.0
+12/17/2026, 2:09:47.887 AM
+GET Employees/Create
+404
+0.0.0.0
+12/17/2026, 2:10:27.662 AM
+GET Employees/Create
+404
+0.0.0.0
+12/17/2026, 2:19:23.669 AM
+GET Employees/Create
+404
+0.0.0.0
+12/17/2026, 2:19:36.663 AM
+GET Employees/Create
+404
+0.0.0.0
+12/17/2026, 2:20:13.016 AM
+GET /app
+404
+0.0.0.0
+12/17/2026, 2:20:16.959 AM
+GET Employees/Create
+404
+0.0.0.0
+12/17/2026, 2:21:42.398 AM
+GET Employees/Create
+404
+0.0.0.0
+12/17/2026, 2:23:03.628 AM
+GET Employees/Create
+404
+0.0.0.0
+12/17/2026, 1:27:51.073 AM
+GET Employees/Create
+404
+0.0.0.0
+0s 751ms
+Display time (UTC+00:00)
+
+
+Q5(a-c)
+// Q5: Which pages fail most, and from where?
+AppRequests
+| where TimeGenerated > ago(1d)
+| where Success == false
+| summarize Failures = count() by Name, ResultCode, ClientCountryOrRegion
+| sort by Failures desc
+| take 10
+
+// Q5b: Drill into server errors - which pages, how often, how slow?
+AppRequests
+| where TimeGenerated > ago(1d)
+| where ResultCode == "500"
+| summarize Errors = count(), AvgMs = avg(DurationMs), FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated) by Name
+| sort by Errors desc
+
+// Q5c: Is /memoryleak periodic? Count per 10-minute bucket
+AppRequests
+| where TimeGenerated > ago(6h)
+| where Name == "GET /memoryleak"
+| summarize Hits = count() by bin(TimeGenerated, 10m)
+| sort by TimeGenerated asc
+
+
+Q7(a-c)
+// Q7: What failed during the 9 AM UTC spike?
+AppRequests
+| where TimeGenerated between (datetime(2026-12-16 08:45) .. datetime(2026-12-16 09:30))
+| where Success == false
+| summarize Failures = count() by Name, ResultCode
+| sort by Failures desc
+
+// Q7b: GET / during the spike - total vs failed, and failure percentage
+AppRequests
+| where TimeGenerated between (datetime(2026-12-16 08:45) .. datetime(2026-12-16 09:30))
+| where Name == "GET /"
+| summarize Total = count(), Failed = countif(Success == false) by bin(TimeGenerated, 5m)
+| extend FailPct = round(100.0 * Failed / Total, 1)
+| sort by TimeGenerated asc
+
+// Q7c: Who sent the 9 AM flood? Look for fingerprints other than IP
+AppRequests
+| where TimeGenerated between (datetime(2026-12-16 08:55) .. datetime(2026-12-16 09:25))
+| where Name == "GET /"
+| summarize Requests = count() by SyntheticSource, ClientType, ClientCountryOrRegion, ClientCity
+| sort by Requests desc
